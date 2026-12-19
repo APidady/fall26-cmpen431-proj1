@@ -545,6 +545,10 @@ std::string YourProposalFunction(
         for (int val = 0; val < (int)GLOB_dimensioncardinality[dim]; val++) {  
             copyCfg(baseCfg, nextCfg);  
             nextCfg[dim] = val;  
+            
+            if (dim == 17 && nextCfg[17] == 0) {
+                nextCfg[17] = 2;
+            }
             outCfg = compactConfiguration(nextCfg);  
             if (validateConfiguration(outCfg) == 1 &&  
                 GLOB_seen_configurations.find(outCfg) ==  
@@ -555,7 +559,7 @@ std::string YourProposalFunction(
     }  
 
     // Still terminating, last resort look at random value till we find a valid option 
-    const int MAX_ATTEMPTS = 10000;  
+    const int MAX_ATTEMPTS = 1000;  
     for (int attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {  
         copyCfg(baseCfg, nextCfg);  
         int numChanges = 1 + (rand() % 4);  
